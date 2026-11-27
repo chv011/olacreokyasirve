@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para la mejor bióloga — Melanie</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tipografías Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-cream: #fdf8f3;
+      --bg-ivory: #f3e6d8;
+      --text-charcoal: #2c2420;
+      --text-quote: #3f3530;
+      --text-muted: #7c716a;
+      --accent-bronze: #a67c52;
+      --accent-burgundy: #9e2a47;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(ellipse at 50% 25%, var(--bg-cream) 0%, #f9efe5 55%, var(--bg-ivory) 100%);
+      color: var(--text-charcoal);
+    }
+
+    .font-editorial {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+
+    /* ==========================================================
+       PANTALLA INICIAL: PULSO SUTIL Y DESTELLO SHIMMER ELEGANTE
+       ========================================================== */
+    @keyframes gentleCardPulse {
+      0%, 100% {
+        transform: scale(1) translateY(0px);
+        box-shadow:
+          0 18px 45px rgba(166, 124, 82, 0.16),
+          0 4px 14px rgba(44, 36, 32, 0.06),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+      50% {
+        transform: scale(1.028) translateY(-3px);
+        box-shadow:
+          0 24px 55px rgba(166, 124, 82, 0.26),
+          0 8px 22px rgba(158, 42, 71, 0.10),
+          inset 0 1px 0 rgba(255, 255, 255, 1);
+      }
+    }
+
+    @keyframes shimmerSweep {
+      0% {
+        transform: translateX(-140%) skewX(-22deg);
+      }
+      55%, 100% {
+        transform: translateX(260%) skewX(-22deg);
+      }
+    }
+
+    @keyframes iconSparkleSpin {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.14) rotate(8deg); }
+    }
+
+    .entry-overlay {
+      background: radial-gradient(
+        ellipse at 50% 45%,
+        rgba(253, 248, 243, 0.88) 0%,
+        rgba(249, 239, 229, 0.92) 55%,
+        rgba(243, 230, 216, 0.96) 100%
+      );
+      transition: opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+                  visibility 1.05s;
+    }
+
+    .entry-overlay.is-hidden {
+      opacity: 0;
+      transform: scale(1.04);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .prize-card-btn {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(145deg, rgba(255, 253, 250, 0.96) 0%, rgba(251, 243, 234, 0.94) 100%);
+      border: 1.5px solid rgba(166, 124, 82, 0.42);
+      animation: gentleCardPulse 3.2s ease-in-out infinite;
+      transition: border-color 0.3s ease, background 0.3s ease;
+    }
+
+    .prize-card-btn:hover {
+      border-color: rgba(166, 124, 82, 0.78);
+      background: linear-gradient(145deg, #ffffff 0%, #fcf5ed 100%);
+    }
+
+    .prize-card-btn:active {
+      transform: scale(0.97) !important;
+    }
+
+    .prize-card-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 246, 224, 0.78) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      animation: shimmerSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+      pointer-events: none;
+    }
+
+    .sparkle-icon-anim {
+      animation: iconSparkleSpin 3s ease-in-out infinite;
+    }
+
+    /* ==========================================================
+       PANTALLA PRINCIPAL: TARJETA EDITORIAL Y CONTROLES CRISTAL
+       ========================================================== */
+    .main-scene {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.25s,
+                  transform 1.15s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+    }
+
+    .main-scene.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .editorial-card {
+      background: radial-gradient(
+        ellipse at 50% 48%,
+        rgba(253, 248, 243, 0.90) 0%,
+        rgba(253, 248, 243, 0.74) 62%,
+        rgba(253, 248, 243, 0) 100%
+      );
+    }
+
+    .gold-hairline {
+      height: 1px;
+      background: linear-gradient(
+        90deg,
+        rgba(166, 124, 82, 0) 0%,
+        rgba(166, 124, 82, 0.65) 50%,
+        rgba(166, 124, 82, 0) 100%
+      );
+    }
+
+    /* Botones translúcidos tipo cristal */
+    .glass-pill {
+      background: rgba(255, 252, 248, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(166, 124, 82, 0.30);
+      box-shadow: 0 8px 24px rgba(44, 36, 32, 0.06);
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .glass-pill:hover {
+      background: rgba(255, 254, 252, 0.96);
+      transform: translateY(-2px);
+      border-color: rgba(166, 124, 82, 0.58);
+      box-shadow: 0 12px 28px rgba(158, 42, 71, 0.11);
+    }
+
+    .glass-pill:active {
+      transform: translateY(0) scale(0.97);
+    }
+
+    /* Ondas de sonido animadas */
+    @keyframes soundWaveBar {
+      0%, 100% { transform: scaleY(0.30); }
+      50% { transform: scaleY(1); }
+    }
+
+    .wave-bar {
+      width: 2.5px;
+      height: 13px;
+      border-radius: 9999px;
+      background-color: #a67c52;
+      transform-origin: bottom center;
+      transition: background-color 0.25s ease, transform 0.25s ease;
+    }
+
+    .waves-playing .wave-bar {
+      animation: soundWaveBar 1.05s ease-in-out infinite;
+    }
+
+    .waves-playing .wave-bar:nth-child(2) { animation-delay: 0.18s; }
+    .waves-playing .wave-bar:nth-child(3) { animation-delay: 0.36s; }
+    .waves-playing .wave-bar:nth-child(4) { animation-delay: 0.14s; }
+
+    .waves-muted .wave-bar {
+      animation: none;
+      transform: scaleY(0.28);
+      background-color: #9f958e;
+    }
+  </style>
+</head>
+<body class="relative w-full h-full overflow-hidden">
+
+  <!-- Halos ambientales suaves de fondo -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-24 left-1/4 w-96 h-96 rounded-full bg-amber-100/45 blur-3xl"></div>
+    <div class="absolute top-1/3 right-1/5 w-80 h-80 rounded-full bg-rose-100/35 blur-3xl"></div>
+    <div class="absolute bottom-0 left-1/2 -translate-x-1/2 w-[40rem] h-72 rounded-full bg-orange-100/35 blur-3xl"></div>
+  </div>
+
+  <!-- Lienzo HTML5 Canvas principal: Jardín Botánico de Lirios + Pétalos + Destellos -->
+  <canvas id="gardenCanvas" class="fixed inset-0 w-full h-full z-10 cursor-pointer"></canvas>
+
+  <!-- ==========================================================
+       1. PANTALLA INICIAL (PANTALLA DE ENTRADA)
+       ========================================================== -->
+  <section id="entryScreen" class="entry-overlay fixed inset-0 z-40 flex flex-col items-center justify-center px-5 text-center">
+    <button id="claimPrizeBtn" type="button" class="prize-card-btn group max-w-md w-full rounded-3xl px-7 py-8 sm:px-10 sm:py-10 cursor-pointer flex flex-col items-center justify-center gap-4">
+      <!-- Ícono decorativo de destello / regalo dorado -->
+      <div class="sparkle-icon-anim w-12 h-12 rounded-2xl flex items-center justify-center" style="background: rgba(166, 124, 82, 0.12); color: #a67c52;">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M5 17l.6 1.4L7 19l-1.4.6L5 21l-.6-1.4L3 19l1.4-.6L5 17z"/>
+        </svg>
+      </div>
+
+      <!-- Texto principal exacto solicitado -->
+      <span class="font-editorial text-2xl sm:text-3xl leading-snug font-medium tracking-[-0.01em]" style="color: #2c2420;">
+        Si le picas aquí ganas un millón de pesos
+      </span>
+
+      <span class="text-xs uppercase tracking-[0.2em] font-medium mt-1 opacity-80 group-hover:opacity-100 transition-opacity" style="color: #a67c52;">
+        Toca para abrir tu sorpresa
+      </span>
+    </button>
+  </section>
+
+  <!-- ==========================================================
+       2. PANTALLA PRINCIPAL (DEDICATORIA Y BARRA DE CONTROLES)
+       ========================================================== -->
+  <div id="mainScene" class="main-scene relative z-20 w-full h-full flex flex-col justify-between items-center px-5 pt-6 pb-5 sm:pt-10 sm:pb-7 pointer-events-none">
+    
+    <!-- Tarjeta Editorial Superior-Central -->
+    <header class="editorial-card max-w-2xl w-full px-4 sm:px-10 py-5 sm:py-7 rounded-3xl text-center mt-1 sm:mt-2">
+      <!-- Texto superior en mayúsculas espaciadas color dorado bronce -->
+      <p class="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.24em] mb-3 sm:mb-3.5" style="color: #a67c52;">
+        PARA LA MEJOR BIÓLOGA
+      </p>
+
+      <!-- Título principal -->
+      <h1 class="font-editorial text-[1.95rem] sm:text-5xl md:text-[3.25rem] leading-[1.13] font-normal tracking-[-0.01em] mb-4 sm:mb-5" style="color: #2c2420;">
+        ¡Muchas felicidades por terminar tus prácticas, <span class="italic font-medium" style="color: #9e2a47;">Melanie</span>!
+      </h1>
+
+      <!-- Cita en cursiva Playfair Display -->
+      <p class="font-editorial italic text-base sm:text-[1.4rem] md:text-[1.55rem] leading-[1.48] max-w-xl mx-auto font-normal" style="color: #3f3530;">
+        “Estoy muy orgulloso de ti, te convertirás en una gran bióloga, eres una gran mujer, Te quiero mucho”
+      </p>
+
+      <!-- Línea divisoria horizontal fina y dorada -->
+      <div class="gold-hairline w-28 sm:w-36 mx-auto my-4 sm:my-5"></div>
+
+      <!-- Texto sutil inferior -->
+      <p class="text-xs sm:text-[13px] font-normal tracking-wide" style="color: #7c716a;">
+        Toca cualquier parte de la pantalla para hacer florecer más lirios
+      </p>
+    </header>
+
+    <!-- Barra inferior discreta de controles tipo cristal translúcido -->
+    <footer id="controlsBar" class="pointer-events-auto flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+      <button id="moreLiliesBtn" type="button" class="glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer" style="color: #2c2420;">
+        <svg class="w-4 h-4" style="color: #9e2a47;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v18m0-18c-2.5 4-6 6-9 6 3 2 6.5 3.5 9 6m0-12c2.5 4 6 6 9 6-3 2-6.5 3.5-9 6"/>
+        </svg>
+        <span>Más lirios</span>
+      </button>
+
+      <button id="petalBreezeBtn" type="button" class="glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2 cursor-pointer" style="color: #2c2420;">
+        <svg class="w-4 h-4" style="color: #a67c52;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
+        </svg>
+        <span>Brisa de pétalos</span>
+      </button>
+
+      <button id="musicToggleBtn" type="button" class="glass-pill rounded-full px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium flex items-center gap-2.5 cursor-pointer" style="color: #2c2420;" title="Silenciar o reactivar música ambiental">
+        <span id="soundWaves" class="waves-playing inline-flex items-end gap-[2.5px] h-3.5" aria-hidden="true">
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+          <span class="wave-bar"></span>
+        </span>
+        <span id="musicLabel">Música</span>
+      </button>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById('gardenCanvas');
+      const ctx = canvas.getContext('2d');
+      const entryScreen = document.getElementById('entryScreen');
+      const claimPrizeBtn = document.getElementById('claimPrizeBtn');
+      const mainScene = document.getElementById('mainScene');
+      const moreLiliesBtn = document.getElementById('moreLiliesBtn');
+      const petalBreezeBtn = document.getElementById('petalBreezeBtn');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const soundWaves = document.getElementById('soundWaves');
+      const musicLabel = document.getElementById('musicLabel');
+
+      let width = window.innerWidth;
+      let height = window.innerHeight;
+      let dpr = Math.min(window.devicePixelRatio || 1, 2);
+      let hasEnteredGarden = false;
+      let extraWindBoost = 0;
+
+      /* ==========================================================
+         1. MOTOR DE AUDIO AMBIENTAL (WEB AUDIO API: ARPA & CAJA DE MÚSICA)
+         ========================================================== */
+      let audioCtx = null;
+      let masterGain = null;
+      let delayNode = null;
+      let isMusicEnabled = true;
+      let melodyTimer = null;
+      let stepIndex = 0;
+
+      // Progresión cálida y serena (Do Mayor -> La menor -> Fa Mayor -> Sol sus4/Mayor)
+      const CHORD_PROGRESSION = [
+        { pad: [261.63, 329.63, 392.00], arp: [523.25, 659.25, 783.99, 987.77, 1174.66, 987.77, 783.99, 659.25] },
+        { pad: [220.00, 261.63, 329.63], arp: [440.00, 523.25, 659.25, 783.99, 987.77, 783.99, 659.25, 523.25] },
+        { pad: [174.61, 220.00, 261.63], arp: [349.23, 440.00, 523.25, 659.25, 783.99, 880.00, 783.99, 659.25] },
+        { pad: [196.00, 246.94, 293.66], arp: [392.00, 493.88, 587.33, 659.25, 880.00, 1174.66, 880.00, 659.25] }
+      ];
+
+      function initAndUnlockAudio() {
+        try {
+          if (!audioCtx) {
+            const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+            if (!AudioContextClass) return;
+            audioCtx = new AudioContextClass();
+
+            masterGain = audioCtx.createGain();
+            masterGain.gain.setValueAtTime(isMusicEnabled ? 0.88 : 0.0001, audioCtx.currentTime);
+            masterGain.connect(audioCtx.destination);
+
+            // Eco cristalino con filtro cálido
+            delayNode = audioCtx.createDelay(1.5);
+            delayNode.delayTime.setValueAtTime(0.40, audioCtx.currentTime);
+
+            const feedbackGain = audioCtx.createGain();
+            feedbackGain.gain.setValueAtTime(0.36, audioCtx.currentTime);
+
+            const warmFilter = audioCtx.createBiquadFilter();
+            warmFilter.type = 'lowpass';
+            warmFilter.frequency.setValueAtTime(2200, audioCtx.currentTime);
+
+            delayNode.connect(warmFilter);
+            warmFilter.connect(feedbackGain);
+            feedbackGain.connect(delayNode);
+            warmFilter.connect(masterGain);
+          }
+
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+        } catch (err) {
+          // Manejo seguro si el navegador restringe audio
+        }
+      }
+
+      function playHarpNote(specificFreq = null, duration = 2.9, volume = 0.052) {
+        if (!isMusicEnabled) return;
+        initAndUnlockAudio();
+        if (!audioCtx || audioCtx.state !== 'running') return;
+
+        try {
+          const now = audioCtx.currentTime;
+          const chord = CHORD_PROGRESSION[Math.floor(stepIndex / 8) % CHORD_PROGRESSION.length];
+          const freq = specificFreq || chord.arp[Math.floor(Math.random() * chord.arp.length)];
+
+          const oscMain = audioCtx.createOscillator();
+          const oscBell = audioCtx.createOscillator();
+          const envGain = audioCtx.createGain();
+          const bellGain = audioCtx.createGain();
+
+          oscMain.type = 'sine';
+          oscMain.frequency.setValueAtTime(freq, now);
+
+          oscBell.type = 'triangle';
+          oscBell.frequency.setValueAtTime(freq * 2, now);
+
+          envGain.gain.setValueAtTime(0.0001, now);
+          envGain.gain.linearRampToValueAtTime(volume, now + 0.03);
+          envGain.gain.exponentialRampToValueAtTime(volume * 0.42, now + 0.35);
+          envGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          bellGain.gain.setValueAtTime(0.0001, now);
+          bellGain.gain.linearRampToValueAtTime(volume * 0.22, now + 0.015);
+          bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+          oscMain.connect(envGain);
+          oscBell.connect(bellGain);
+          bellGain.connect(envGain);
+
+          envGain.connect(masterGain);
+          if (delayNode) envGain.connect(delayNode);
+
+          oscMain.start(now);
+          oscBell.start(now);
+          oscMain.stop(now + duration + 0.05);
+          oscBell.stop(now + duration + 0.05);
+        } catch (err) {
+          // Ignorar interrupción temporal
+        }
+      }
+
+      function playWarmPadChord(freqs) {
+        if (!isMusicEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        freqs.forEach((f) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(f, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.016, now + 1.2);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 5.8);
+
+          osc.connect(gain);
+          gain.connect(masterGain);
+          osc.start(now);
+          osc.stop(now + 6.0);
+        });
+      }
+
+      function playCelebrationGlissando() {
+        if (!isMusicEnabled) return;
+        const notes = [523.25, 659.25, 783.99, 987.77, 1046.50, 1318.51, 1567.98];
+        notes.forEach((freq, idx) => {
+          setTimeout(() => playHarpNote(freq, 3.2, 0.055), idx * 75);
+        });
+      }
+
+      function startMelodyScheduler() {
+        if (melodyTimer) return;
+        const playNextStep = () => {
+          if (isMusicEnabled && audioCtx && audioCtx.state === 'running') {
+            const chord = CHORD_PROGRESSION[Math.floor(stepIndex / 8) % CHORD_PROGRESSION.length];
+            if (stepIndex % 8 === 0) {
+              playWarmPadChord(chord.pad);
+            }
+            const noteFreq = chord.arp[stepIndex % chord.arp.length];
+            playHarpNote(noteFreq, 3.0, 0.048);
+            stepIndex++;
+          }
+        };
+
+        playNextStep();
+        melodyTimer = setInterval(playNextStep, 760);
+      }
+
+      function toggleMusic() {
+        isMusicEnabled = !isMusicEnabled;
+        initAndUnlockAudio();
+
+        if (audioCtx && masterGain) {
+          const now = audioCtx.currentTime;
+          masterGain.gain.cancelScheduledValues(now);
+          masterGain.gain.setTargetAtTime(isMusicEnabled ? 0.88 : 0.0001, now, 0.08);
+        }
+
+        if (isMusicEnabled) {
+          soundWaves.classList.remove('waves-muted');
+          soundWaves.classList.add('waves-playing');
+          musicLabel.textContent = 'Música';
+          playHarpNote(659.25, 2.5, 0.055);
+        } else {
+          soundWaves.classList.remove('waves-playing');
+          soundWaves.classList.add('waves-muted');
+          musicLabel.textContent = 'Silenciado';
+        }
+      }
+
+      /* ==========================================================
+         2. PALETAS BOTÁNICAS DE LIRIOS (BLANCO MARFIL, ROSA PASTEL, LAVANDA)
+         ========================================================== */
+      const LILY_PALETTES = [
+        {
+          name: 'ivory-white',
+          throat: '#bfd18a',
+          outerStart: '#fffdf9',
+          outerMid: '#fcf5f7',
+          outerTip: '#f4dfe6',
+          innerStart: '#ffffff',
+          innerMid: '#fdf7f9',
+          innerTip: '#f7e6ec',
+          vein: '#e5c5d1',
+          speckle: '#9e3b58',
+          anther: '#d98b2b'
+        },
+        {
+          name: 'pastel-pink',
+          throat: '#b9cc82',
+          outerStart: '#fff7fa',
+          outerMid: '#f7ccdc',
+          outerTip: '#e99eb9',
+          innerStart: '#fff9fb',
+          innerMid: '#fad6e3',
+          innerTip: '#eeacc4',
+          vein: '#dd85a5',
+          speckle: '#8d2343',
+          anther: '#d68224'
+        },
+        {
+          name: 'soft-lavender',
+          throat: '#b8cc84',
+          outerStart: '#fcfaff',
+          outerMid: '#e3d6f5',
+          outerTip: '#cab3eb',
+          innerStart: '#fefdff',
+          innerMid: '#ebe0f9',
+          innerTip: '#d6c3f0',
+          vein: '#b79de2',
+          speckle: '#6d459c',
+          anther: '#d98c2e'
+        }
+      ];
+
+      /* ==========================================================
+         3. MOTOR BOTÁNICO DE LIRIOS EN HTML5 CANVAS
+         ========================================================== */
+      const lilies = [];
+      const petals = [];
+      const sparkles = [];
+      const ripples = [];
+
+      const FLOATING_PETAL_COLORS = [
+        'rgba(255, 252, 249, 0.90)',
+        'rgba(247, 204, 220, 0.84)',
+        'rgba(227, 214, 245, 0.84)',
+        'rgba(250, 230, 237, 0.86)'
+      ];
+
+      function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function addLily(targetX, targetY, options = {}) {
+        const clampedX = Math.max(24, Math.min(width - 24, targetX));
+        const clampedY = Math.max(height * 0.22, Math.min(height - 55, targetY));
+        const baseX = clampedX + (Math.random() - 0.5) * 46;
+        const baseY = height + 14;
+        const palette = LILY_PALETTES[Math.floor(Math.random() * LILY_PALETTES.length)];
+        const scale = options.scale || (0.74 + Math.random() * 0.34);
+
+        lilies.push({
+          baseX,
+          baseY,
+          targetX: clampedX,
+          targetY: clampedY,
+          bendOffset: (clampedX - baseX) * 0.65 + (Math.random() - 0.5) * 42,
+          scale,
+          baseTilt: (Math.random() - 0.5) * 0.42,
+          palette,
+          growProgress: 0,
+          growDelay: options.delay || 0,
+          growSpeed: 0.017 + Math.random() * 0.006,
+          swayPhase: Math.random() * Math.PI * 2,
+          swaySpeed: 0.0014 + Math.random() * 0.0007,
+          swayAmp: 8 + Math.random() * 9,
+          hasBud: Math.random() > 0.42,
+          budSide: Math.random() > 0.5 ? 1 : -1,
+          leaves: [
+            { t: 0.24, side: -1, len: (58 + Math.random() * 14) * scale },
+            { t: 0.42, side: 1, len: (64 + Math.random() * 14) * scale },
+            { t: 0.59, side: -1, len: (54 + Math.random() * 12) * scale },
+            { t: 0.75, side: 1, len: (46 + Math.random() * 10) * scale }
+          ]
+        });
+
+        // Mantener un máximo óptimo para fluidez constante a 60fps
+        if (lilies.length > 36) {
+          lilies.shift();
+        }
+      }
+
+      // Crear ramo inicial en la parte inferior y costados
+      function createInitialBouquet() {
+        lilies.length = 0;
+        const isMobile = width < 640;
+        const total = isMobile ? 12 : 18;
+
+        for (let i = 0; i < total; i++) {
+          const ratio = (i + 0.5) / total;
+          const x = width * (0.04 + ratio * 0.92) + (Math.random() - 0.5) * 24;
+          // Lirios más altos en los costados y más bajos en el centro para no cubrir el texto
+          const flankFactor = Math.pow(Math.abs(ratio - 0.5) * 2, 1.35);
+          const minHeightPct = isMobile ? 0.19 : 0.22;
+          const heightPct = minHeightPct + flankFactor * (isMobile ? 0.24 : 0.30) + Math.random() * 0.09;
+          const y = height * (1 - heightPct);
+          const scale = (isMobile ? 0.70 : 0.82) + Math.random() * 0.26;
+
+          addLily(x, y, { scale, delay: i * 4 });
+        }
+      }
+
+      function evalQuadBezier(p0, p1, p2, t) {
+        const mt = 1 - t;
+        return mt * mt * p0 + 2 * mt * t * p1 + t * t * p2;
+      }
+
+      function easeOutCubic(x) {
+        return 1 - Math.pow(1 - x, 3);
+      }
+
+      function easeOutBack(x) {
+        const c1 = 1.45;
+        const c3 = c1 + 1;
+        return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+      }
+
+      // Dibujar una hoja lanceolada con nervadura central
+      function drawLeaf(x, y, side, len, swayAngle) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(swayAngle * 0.45);
+
+        const tipX = side * len * 0.92;
+        const tipY = -len * 0.48;
+
+        const grad = ctx.createLinearGradient(0, 0, tipX, tipY);
+        grad.addColorStop(0, '#44684d');
+        grad.addColorStop(0.55, '#5d8667');
+        grad.addColorStop(1, '#7ca586');
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(side * len * 0.44, -len * 0.56, tipX, tipY);
+        ctx.quadraticCurveTo(side * len * 0.52, -len * 0.12, 0, 0);
+        ctx.closePath();
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Nervadura central delicada
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(side * len * 0.46, -len * 0.34, tipX * 0.94, tipY * 0.94);
+        ctx.strokeStyle = 'rgba(155, 194, 164, 0.65)';
+        ctx.lineWidth = 0.9;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Dibujar un tépalo (pétalo o sépalo) estilizado de lirio con nervadura y motas
+      function drawTepal(length, halfWidth, palette, isInner) {
+        const grad = ctx.createRadialGradient(0, -length * 0.08, 2, 0, -length * 0.45, length * 0.95);
+        grad.addColorStop(0, palette.throat);
+        grad.addColorStop(0.19, isInner ? palette.innerStart : palette.outerStart);
+        grad.addColorStop(0.68, isInner ? palette.innerMid : palette.outerMid);
+        grad.addColorStop(1, isInner ? palette.innerTip : palette.outerTip);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(
+          -halfWidth * 0.95, -length * 0.25,
+          -halfWidth * 1.05, -length * 0.68,
+          0, -length
+        );
+        ctx.bezierCurveTo(
+          halfWidth * 1.05, -length * 0.68,
+          halfWidth * 0.95, -length * 0.25,
+          0, 0
+        );
+        ctx.closePath();
+
+        ctx.fillStyle = grad;
+        ctx.fill();
+
+        // Borde sutil luminoso para definir superposición de pétalos
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 0.7;
+        ctx.stroke();
+
+        // Nervadura central del pétalo
+        ctx.beginPath();
+        ctx.moveTo(0, -length * 0.08);
+        ctx.lineTo(0, -length * 0.86);
+        ctx.strokeStyle = palette.vein;
+        ctx.globalAlpha = isInner ? 0.72 : 0.55;
+        ctx.lineWidth = isInner ? 1.15 : 0.95;
+        ctx.stroke();
+
+        // Motas botánicas sutiles en la zona media-inferior
+        ctx.fillStyle = palette.speckle;
+        ctx.globalAlpha = isInner ? 0.75 : 0.62;
+        const dots = [
+          [-halfWidth * 0.22, -length * 0.25, 1.15],
+          [halfWidth * 0.24, -length * 0.29, 1.2],
+          [-halfWidth * 0.14, -length * 0.38, 1.05],
+          [halfWidth * 0.18, -length * 0.43, 1.0],
+          [-halfWidth * 0.08, -length * 0.50, 0.85],
+          [halfWidth * 0.11, -length * 0.54, 0.8]
+        ];
+        dots.forEach(([dx, dy, r]) => {
+          ctx.beginPath();
+          ctx.arc(dx, dy, r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        ctx.globalAlpha = 1;
+      }
+
+      // Dibujar la flor completa del lirio
+      function drawLilyBlossom(x, y, scale, rotation, bloomProgress, palette) {
+        if (bloomProgress <= 0.01) return;
+
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rotation);
+        ctx.scale(scale * bloomProgress, scale * bloomProgress);
+
+        // Sombra suave ambiental detrás de la flor
+        ctx.save();
+        ctx.shadowColor = 'rgba(72, 48, 56, 0.16)';
+        ctx.shadowBlur = 14;
+        ctx.shadowOffsetY = 5;
+
+        // 3 Sépalos exteriores (30°, 150°, 270°)
+        [30, 150, 270].forEach((deg) => {
+          ctx.save();
+          ctx.rotate((deg * Math.PI) / 180);
+          drawTepal(78, 18.5, palette, false);
+          ctx.restore();
+        });
+        ctx.restore();
+
+        // 3 Pétalos interiores más anchos (90°, 210°, 330°)
+        [90, 210, 330].forEach((deg) => {
+          ctx.save();
+          ctx.rotate((deg * Math.PI) / 180);
+          drawTepal(82, 23.5, palette, true);
+          ctx.restore();
+        });
+
+        // Centro de néctar verde-dorado
+        ctx.beginPath();
+        ctx.arc(0, 0, 5.2, 0, Math.PI * 2);
+        ctx.fillStyle = palette.throat;
+        ctx.fill();
+
+        // 6 Estambres arqueados con anteras doradas cargadas de polen
+        const stamenAngles = [-68, -24, 20, 66, 134, 216];
+        stamenAngles.forEach((deg, idx) => {
+          const len = idx % 2 === 0 ? 32 : 28;
+          ctx.save();
+          ctx.rotate((deg * Math.PI) / 180);
+
+          // Filamento
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.quadraticCurveTo(3.5, -len * 0.55, 1, -len);
+          ctx.strokeStyle = '#dde6bc';
+          ctx.lineWidth = 1.3;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          // Antera dorada inclinada
+          ctx.translate(1, -len - 1.5);
+          ctx.rotate(0.42);
+          ctx.beginPath();
+          ctx.ellipse(0, 0, 4.3, 2.0, 0, 0, Math.PI * 2);
+          ctx.fillStyle = palette.anther;
+          ctx.fill();
+
+          // Brillo de polen dorado
+          ctx.beginPath();
+          ctx.ellipse(-0.4, -0.4, 2.5, 0.85, 0, 0, Math.PI * 2);
+          ctx.fillStyle = '#f6c360';
+          ctx.fill();
+
+          ctx.restore();
+        });
+
+        // Pistilo central delicado
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(-2.5, -17, 0, -34);
+        ctx.strokeStyle = '#c8d99c';
+        ctx.lineWidth = 1.75;
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(0, -35, 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#a4ba6f';
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      // Actualizar y dibujar todos los lirios del jardín
+      function updateAndDrawLilies(timeMs) {
+        // Ordenar por profundidad (tallos más bajos al frente)
+        const sortedLilies = [...lilies].sort((a, b) => a.targetY - b.targetY);
+
+        for (let i = 0; i < sortedLilies.length; i++) {
+          const lily = sortedLilies[i];
+
+          if (lily.growDelay > 0) {
+            lily.growDelay--;
+            continue;
+          }
+
+          if (lily.growProgress < 1) {
+            lily.growProgress = Math.min(1, lily.growProgress + lily.growSpeed);
+          }
+
+          const stemEase = easeOutCubic(Math.min(1, lily.growProgress / 0.72));
+          const bloomRaw = Math.max(0, (lily.growProgress - 0.36) / 0.64);
+          const bloomEase = bloomRaw >= 1 ? 1 : easeOutBack(bloomRaw);
+
+          const windSway = Math.sin(timeMs * lily.swaySpeed + lily.swayPhase) * (lily.swayAmp + extraWindBoost);
+          const currentTopX = lily.baseX + (lily.targetX - lily.baseX) * stemEase + windSway * stemEase;
+          const currentTopY = lily.baseY + (lily.targetY - lily.baseY) * stemEase;
+          const ctrlX = (lily.baseX + currentTopX) * 0.5 + lily.bendOffset * stemEase + windSway * 0.45;
+          const ctrlY = (lily.baseY + currentTopY) * 0.5;
+
+          // Tallo verde con degradado natural
+          const stemGrad = ctx.createLinearGradient(lily.baseX, lily.baseY, currentTopX, currentTopY);
+          stemGrad.addColorStop(0, '#3b5b43');
+          stemGrad.addColorStop(0.55, '#537a5d');
+          stemGrad.addColorStop(1, '#6f9778');
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(lily.baseX, lily.baseY);
+          ctx.quadraticCurveTo(ctrlX, ctrlY, currentTopX, currentTopY);
+          ctx.strokeStyle = stemGrad;
+          ctx.lineWidth = 4.6 * lily.scale;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+
+          // Hojas verdes a lo largo del tallo
+          lily.leaves.forEach((leaf) => {
+            if (stemEase > leaf.t) {
+              const leafGrow = Math.min(1, (stemEase - leaf.t) / 0.25);
+              const lx = evalQuadBezier(lily.baseX, ctrlX, currentTopX, leaf.t);
+              const ly = evalQuadBezier(lily.baseY, ctrlY, currentTopY, leaf.t);
+              drawLeaf(lx, ly, leaf.side, leaf.len * leafGrow, windSway * 0.015);
+            }
+          });
+
+          // Capullo lateral cerrado opcional
+          if (lily.hasBud && stemEase > 0.78) {
+            const budGrow = Math.min(1, (stemEase - 0.78) / 0.22);
+            const bx = evalQuadBezier(lily.baseX, ctrlX, currentTopX, 0.84);
+            const by = evalQuadBezier(lily.baseY, ctrlY, currentTopY, 0.84);
+            ctx.save();
+            ctx.translate(bx, by);
+            ctx.rotate(lily.budSide * 0.58 + windSway * 0.012);
+            ctx.scale(lily.scale * 0.78 * budGrow, lily.scale * 0.78 * budGrow);
+
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(0, -18);
+            ctx.strokeStyle = '#5c8466';
+            ctx.lineWidth = 2.6;
+            ctx.stroke();
+
+            ctx.beginPath();
+            ctx.moveTo(0, -14);
+            ctx.bezierCurveTo(-8, -24, -6, -42, 0, -49);
+            ctx.bezierCurveTo(6, -42, 8, -24, 0, -14);
+            ctx.fillStyle = lily.palette.outerMid;
+            ctx.fill();
+            ctx.restore();
+          }
+
+          // Cabeza de la flor de lirio
+          const headTilt = lily.baseTilt + windSway * 0.016;
+          drawLilyBlossom(currentTopX, currentTopY, lily.scale, headTilt, bloomEase, lily.palette);
+        }
+      }
+
+      /* ==========================================================
+         4. PARTÍCULAS: DESTELLOS DORADOS, PÉTALOS Y ONDAS EXPANSIVAS
+         ========================================================== */
+      function spawnPetal(x, y, burst = false) {
+        return {
+          x,
+          y,
+          vx: burst ? (Math.random() - 0.5) * 5.2 : (Math.random() - 0.35) * 0.85,
+          vy: burst ? -1.8 - Math.random() * 3.4 : 0.55 + Math.random() * 0.85,
+          size: 5.5 + Math.random() * 6.5,
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.045,
+          swayPhase: Math.random() * Math.PI * 2,
+          color: FLOATING_PETAL_COLORS[Math.floor(Math.random() * FLOATING_PETAL_COLORS.length)],
+          alpha: 0.75 + Math.random() * 0.25,
+          burst
+        };
+      }
+
+      function spawnSparkle(x, y, burst = false) {
+        return {
+          x,
+          y,
+          vx: burst ? (Math.random() - 0.5) * 5.6 : (Math.random() - 0.5) * 0.32,
+          vy: burst ? (Math.random() - 0.65) * 5.2 : -0.22 - Math.random() * 0.42,
+          radius: burst ? 1.6 + Math.random() * 2.5 : 1.1 + Math.random() * 1.9,
+          life: 1,
+          decay: burst ? 0.013 + Math.random() * 0.012 : 0.0025 + Math.random() * 0.003,
+          phase: Math.random() * Math.PI * 2
+        };
+      }
+
+      function triggerCelebrationBurst(x, y, petalCount = 14, sparkleCount = 22) {
+        for (let i = 0; i < petalCount; i++) {
+          petals.push(spawnPetal(x + (Math.random() - 0.5) * 28, y + (Math.random() - 0.5) * 28, true));
+        }
+        for (let i = 0; i < sparkleCount; i++) {
+          sparkles.push(spawnSparkle(x + (Math.random() - 0.5) * 24, y + (Math.random() - 0.5) * 24, true));
+        }
+        ripples.push({
+          x,
+          y,
+          radius: 8,
+          maxRadius: burstMaxRadius(petalCount),
+          alpha: 0.65
+        });
+      }
+
+      function burstMaxRadius(count) {
+        return count > 25 ? 160 : 72;
+      }
+
+      function initAmbientParticles() {
+        petals.length = 0;
+        sparkles.length = 0;
+        for (let i = 0; i < 18; i++) {
+          petals.push(spawnPetal(Math.random() * width, Math.random() * height, false));
+        }
+        for (let i = 0; i < 34; i++) {
+          sparkles.push(spawnSparkle(Math.random() * width, Math.random() * height, false));
+        }
+      }
+
+      function updateAndDrawParticles() {
+        // Ondas expansivas suaves
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          const r = ripples[i];
+          r.radius += 2.1;
+          r.alpha *= 0.95;
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, r.radius, 0, Math.PI * 2);
+          ctx.strokeStyle = `rgba(166, 124, 82, ${r.alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.4;
+          ctx.stroke();
+          ctx.restore();
+
+          if (r.alpha < 0.02 || r.radius >= r.maxRadius) {
+            ripples.splice(i, 1);
+          }
+        }
+
+        // Destellos dorados flotantes y festivos
+        for (let i = sparkles.length - 1; i >= 0; i--) {
+          const s = sparkles[i];
+          s.x += s.vx;
+          s.y += s.vy;
+          s.phase += 0.06;
+
+          if (s.decay > 0.01) {
+            s.life -= s.decay;
+            s.vx *= 0.985;
+            s.vy *= 0.985;
+          } else if (s.y < -12) {
+            s.y = height + 12;
+            s.x = Math.random() * width;
+          }
+
+          const twinkle = 0.45 + 0.55 * Math.sin(s.phase);
+          const alpha = Math.max(0, s.life * twinkle * 0.88);
+
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.radius, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(214, 162, 76, ${alpha.toFixed(3)})`;
+          ctx.shadowColor = 'rgba(229, 182, 98, 0.75)';
+          ctx.shadowBlur = 8;
+          ctx.fill();
+          ctx.restore();
+
+          if (s.life <= 0) {
+            sparkles.splice(i, 1);
+          }
+        }
+
+        // Pétalos flotantes en el aire
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.swayPhase += 0.028;
+          if (p.burst) {
+            p.vy += 0.048;
+            p.vx *= 0.985;
+          }
+          p.x += p.vx + Math.sin(p.swayPhase) * 0.55 + extraWindBoost * 0.08;
+          p.y += p.vy;
+          p.rotation += p.vRot;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.globalAlpha = p.alpha;
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = 'rgba(158, 42, 71, 0.10)';
+          ctx.shadowBlur = 4;
+
+          ctx.beginPath();
+          ctx.moveTo(0, -p.size);
+          ctx.bezierCurveTo(p.size * 0.75, -p.size * 0.35, p.size * 0.65, p.size * 0.55, 0, p.size);
+          ctx.bezierCurveTo(-p.size * 0.65, p.size * 0.55, -p.size * 0.75, -p.size * 0.35, 0, -p.size);
+          ctx.fill();
+          ctx.restore();
+
+          if (p.y > height + 30) {
+            if (p.burst) {
+              petals.splice(i, 1);
+            } else {
+              p.y = -20;
+              p.x = Math.random() * width;
+            }
+          }
+        }
+      }
+
+      /* ==========================================================
+         5. BUCLE PRINCIPAL DE ANIMACIÓN A 60 FPS
+         ========================================================== */
+      function renderLoop(timeMs) {
+        ctx.clearRect(0, 0, width, height);
+
+        if (extraWindBoost > 0.05) {
+          extraWindBoost *= 0.982;
+        } else {
+          extraWindBoost = 0;
+        }
+
+        if (hasEnteredGarden) {
+          updateAndDrawLilies(timeMs);
+        }
+
+        updateAndDrawParticles();
+        requestAnimationFrame(renderLoop);
+      }
+
+      /* ==========================================================
+         6. EVENTOS DE PANTALLA INICIAL Y JARDÍN INTERACTIVO
+         ========================================================== */
+      claimPrizeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (hasEnteredGarden) return;
+
+        // 1. Iniciar y desbloquear Web Audio API de inmediato
+        initAndUnlockAudio();
+        playCelebrationGlissando();
+        startMelodyScheduler();
+
+        // 2. Lluvia festiva de destellos dorados y pétalos desde el centro
+        const rect = claimPrizeBtn.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        triggerCelebrationBurst(centerX, centerY, 42, 65);
+
+        // 3. Desvanecer pantalla inicial y revelar el jardín de lirios
+        hasEnteredGarden = true;
+        createInitialBouquet();
+        entryScreen.classList.add('is-hidden');
+        mainScene.classList.add('is-visible');
+      });
+
+      // Tocar/clic en cualquier parte del lienzo hace florecer un nuevo lirio
+      canvas.addEventListener('click', (e) => {
+        if (!hasEnteredGarden) return;
+        addLily(e.clientX, e.clientY, { delay: 0 });
+        triggerCelebrationBurst(e.clientX, e.clientY, 12, 18);
+        playHarpNote();
+      });
+
+      // Botón: Más lirios
+      moreLiliesBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        for (let i = 0; i < 2; i++) {
+          const x = width * (0.12 + Math.random() * 0.76);
+          const y = height * (0.46 + Math.random() * 0.34);
+          addLily(x, y, { delay: i * 10 });
+          triggerCelebrationBurst(x, y, 10, 14);
+        }
+        playHarpNote();
+      });
+
+      // Botón: Brisa de pétalos
+      petalBreezeBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        extraWindBoost = 16;
+        for (let i = 0; i < 32; i++) {
+          setTimeout(() => {
+            petals.push(spawnPetal(Math.random() * width, -15, false));
+          }, i * 35);
+        }
+        playHarpNote(523.25);
+        setTimeout(() => playHarpNote(659.25), 160);
+        setTimeout(() => playHarpNote(783.99), 320);
+      });
+
+      // Botón: Música (activar o silenciar)
+      musicToggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMusic();
+      });
+
+      window.addEventListener('resize', () => {
+        resizeCanvas();
+      });
+
+      window.addEventListener('load', () => {
+        resizeCanvas();
+        initAmbientParticles();
+        requestAnimationFrame(renderLoop);
+      });
+    })();
+  </script>
+</body>
+</html>
